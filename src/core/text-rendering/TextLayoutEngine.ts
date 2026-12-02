@@ -435,8 +435,8 @@ export const wrapLine = (
         space === '\u200B'
           ? space + word
           : effectiveSpaceWidth > 0
-          ? space + word
-          : word;
+            ? space + word
+            : word;
       currentLineWidth = totalWidth;
       continue;
     }
@@ -449,8 +449,8 @@ export const wrapLine = (
         space === '\u200B'
           ? space + word
           : effectiveSpaceWidth > 0
-          ? space + word
-          : word;
+            ? space + word
+            : word;
       currentLineWidth = totalWidth;
       wrappedLines.push([
         currentLine,
@@ -743,9 +743,17 @@ export const truncateLineEnd = (
   }
 
   if (truncated === false) {
-    currentLine = overflowSuffix;
-    currentLineWidth = overflowWidth;
-    remainingWord = currentLine;
+    [currentLine, remainingWord, currentLineWidth] = truncateWord(
+      measureText,
+      overflowSuffix,
+      overflowWidth,
+      maxWidth,
+      fontFamily,
+      letterSpacing,
+      '',
+      0,
+      textStart,
+    );
   }
   return [currentLine, currentLineWidth, remainingWord];
 };

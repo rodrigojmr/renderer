@@ -334,7 +334,7 @@ describe('SDF Text Utils', () => {
       expect(result.length).toBeLessThanOrEqual(10);
     });
 
-    it('should return suffix if suffix is too long', () => {
+    it('should truncate a suffix that is wider than maxWidth', () => {
       const result = truncateLineEnd(
         testMeasureText,
         'Arial',
@@ -346,7 +346,8 @@ describe('SDF Text Utils', () => {
         'verylongsuffix',
         140, // Suffix width
       );
-      expect(result[0]).toMatch(/verylongsuffi/); // Truncated suffix
+      expect(result[0]).toBe('ver');
+      expect(result[1]).toBe(30);
     });
 
     it('should return original line with suffix (current behavior)', () => {
